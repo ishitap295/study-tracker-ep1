@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my exam tracker ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f9c6d8;
+    --pink-dark: #e8799a;
+    --pink-deep: #c0547a;
+    --pink-light: #fdeef5;
+    --cream: #fff8f0;
+    --yellow: #fdf0b0;
+    --yellow-dark: #e8c060;
+    --purple: #e8d8f8;
+    --purple-dark: #9b7fc8;
+    --green: #d8f0e0;
+    --green-dark: #5a9e70;
+    --red: #ffd8d8;
+    --red-dark: #d05060;
+    --border: #f0a8c0;
+    --text: #5a2840;
+    --text-light: #9a6880;
+    --white: #fff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fdeef5;
+    background-image:
+      radial-gradient(circle at 15% 20%, #fce8f2 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, #f8e8f8 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #fff5f0 0%, transparent 60%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #f9c6d8 0%, #f0b0cc 50%, #e8d0f8 100%);
+    border-bottom: 3px dashed var(--pink-dark);
+    padding: 20px 24px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
+    display: block; color: #fff; font-size: 10px; letter-spacing: 4px;
+    margin-bottom: 10px; opacity: 0.7;
+  }
+  header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 32px; color: #fff;
+    text-shadow: 2px 2px 0 var(--pink-deep), 3px 3px 0 rgba(0,0,0,0.08);
+    margin-bottom: 4px;
+  }
+  header p { color: #fff; font-size: 13px; opacity: 0.9; font-weight: 500; }
+  .header-deco {
+    position: absolute; font-size: 28px; opacity: 0.3;
+  }
+  .header-deco.a { top: 12px; left: 16px; }
+  .header-deco.b { top: 12px; right: 16px; }
+  .header-deco.c { bottom: 8px; left: 40px; font-size: 18px; }
+  .header-deco.d { bottom: 8px; right: 40px; font-size: 18px; }
+
+  /* ── MOTIVATION BANNER ── */
+  .motivation-banner {
+    margin: 18px 16px 0;
+    background: linear-gradient(135deg, var(--yellow) 0%, #fce8b0 100%);
+    border: 2px solid var(--yellow-dark);
+    border-radius: 18px;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 3px 3px 0 rgba(232,192,96,0.3);
+  }
+  .motivation-emoji { font-size: 28px; flex-shrink: 0; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  .motivation-text { font-size: 14px; font-weight: 600; color: #7a5010; line-height: 1.5; flex: 1; }
+  .motivation-text span { font-size: 12px; font-weight: 400; color: #9a7030; display: block; }
+  .motivation-refresh {
+    background: var(--yellow-dark); color: #fff; border: none;
+    border-radius: 50%; width: 32px; height: 32px; cursor: pointer;
+    font-size: 14px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: transform 0.3s;
+  }
+  .motivation-refresh:hover { transform: rotate(180deg); }
+
+  /* ── SECTION LABELS ── */
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 17px; color: var(--pink-deep);
+    margin: 22px 16px 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--pink-dark) 0, var(--pink-dark) 6px, transparent 6px, transparent 12px);
+    border-radius: 2px;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin: 0 16px;
+  }
+  .stat-card {
+    background: var(--white); border-radius: 16px;
+    border: 2px solid var(--border); padding: 12px 8px;
+    text-align: center;
+    box-shadow: 3px 3px 0 rgba(240,168,192,0.3);
+  }
+  .stat-card .num { font-size: 28px; font-weight: 700; line-height: 1; }
+  .stat-card .lbl { font-size: 11px; color: var(--text-light); font-weight: 600; margin-top: 3px; }
+  .stat-card.s-total .num { color: var(--purple-dark); }
+  .stat-card.s-done .num { color: var(--green-dark); }
+  .stat-card.s-urgent .num { color: var(--red-dark); }
+
+  /* ── ADD EXAM FORM ── */
+  .add-card {
+    margin: 0 16px;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 4px 4px 0 rgba(240,168,192,0.25);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-group label {
+    font-size: 11px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .field-group input, .field-group select, .field-group textarea {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    background: var(--pink-light); border: 1.5px solid var(--pink);
+    border-radius: 10px; padding: 8px 12px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-group input:focus, .field-group select:focus, .field-group textarea:focus {
+    border-color: var(--pink-dark);
+  }
+  .field-group textarea { resize: none; height: 60px; }
+  .add-btn {
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, var(--pink-dark), #d060a0);
+    color: #fff; border: none; border-radius: 12px;
+    font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.5px;
+    box-shadow: 0 4px 0 var(--pink-deep);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .add-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pink-deep); }
+
+  /* ── FILTER TABS ── */
+  .filter-tabs {
+    display: flex; gap: 8px; margin: 0 16px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 2px solid; cursor: pointer; transition: all 0.15s;
+  }
+  .tab.all { border-color: var(--purple-dark); color: var(--purple-dark); background: var(--purple); }
+  .tab.all.active, .tab.all:hover { background: var(--purple-dark); color: #fff; }
+  .tab.pending { border-color: var(--pink-dark); color: var(--pink-dark); background: var(--pink); }
+  .tab.pending.active, .tab.pending:hover { background: var(--pink-dark); color: #fff; }
+  .tab.studying { border-color: var(--yellow-dark); color: #8a6010; background: var(--yellow); }
+  .tab.studying.active, .tab.studying:hover { background: var(--yellow-dark); color: #fff; }
+  .tab.done { border-color: var(--green-dark); color: var(--green-dark); background: var(--green); }
+  .tab.done.active, .tab.done:hover { background: var(--green-dark); color: #fff; }
+  .tab.urgent { border-color: var(--red-dark); color: var(--red-dark); background: var(--red); }
+  .tab.urgent.active, .tab.urgent:hover { background: var(--red-dark); color: #fff; }
+
+  /* ── EXAM CARDS ── */
+  .exam-list { margin: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+
+  .exam-card {
+    background: var(--white); border-radius: 18px;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 rgba(240,168,192,0.25);
+    overflow: hidden;
+    animation: popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .exam-card.done-card { opacity: 0.7; }
+  .exam-card.urgent-card { border-color: var(--red-dark); box-shadow: 3px 3px 0 rgba(208,80,96,0.25); }
+
+  .card-top {
+    display: flex; align-items: flex-start; gap: 10px; padding: 14px 14px 10px;
+  }
+  .card-checkbox {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2.5px solid var(--pink-dark); background: var(--pink-light);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; margin-top: 1px;
+    font-size: 14px;
+  }
+  .card-checkbox.checked { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+
+  .card-info { flex: 1; min-width: 0; }
+  .card-subject {
+    font-size: 16px; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .done-card .card-subject { text-decoration: line-through; color: var(--text-light); }
+  .card-meta { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .badge {
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .badge.status-pending { background: var(--pink); color: var(--pink-deep); }
+  .badge.status-studying { background: var(--yellow); color: #7a5010; }
+  .badge.status-done { background: var(--green); color: var(--green-dark); }
+  .badge.status-urgent { background: var(--red); color: var(--red-dark); }
+  .badge.priority-high { background: #ffe0e0; color: #c03040; }
+  .badge.priority-medium { background: #fff0d0; color: #906010; }
+  .badge.priority-low { background: #e0f0e8; color: #406040; }
+
+  .card-date { font-size: 12px; color: var(--text-light); font-weight: 600; }
+  .card-date.soon { color: var(--red-dark); font-weight: 700; }
+
+  .card-actions { display: flex; gap: 6px; align-items: flex-start; }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 13px; background: transparent; transition: all 0.15s;
+  }
+  .icon-btn.edit { border-color: var(--purple-dark); color: var(--purple-dark); }
+  .icon-btn.edit:hover { background: var(--purple); }
+  .icon-btn.delete { border-color: var(--red-dark); color: var(--red-dark); }
+  .icon-btn.delete:hover { background: var(--red); }
+
+  .card-notes {
+    font-size: 12px; color: var(--text-light); padding: 0 14px 10px;
+    line-height: 1.5; border-top: 1px dashed var(--border); padding-top: 8px;
+    margin: 0 14px;
+  }
+
+  .card-progress-wrap { padding: 8px 14px 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-light); margin-bottom: 5px; }
+  .progress-bar-bg {
+    height: 10px; background: var(--pink-light); border-radius: 999px; overflow: hidden;
+    border: 1px solid var(--pink);
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink-dark), #d060a0);
+    transition: width 0.4s ease;
+    position: relative;
+  }
+  .progress-bar-fill::after {
+    content: '⭐';
+    position: absolute; right: -6px; top: 50%;
+    transform: translateY(-50%); font-size: 10px;
+  }
+  .progress-btns {
+    display: flex; gap: 6px; margin-top: 8px;
+  }
+  .prog-btn {
+    font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    border: 1.5px solid var(--pink-dark); color: var(--pink-deep);
+    background: transparent; cursor: pointer; font-family: 'Quicksand', sans-serif;
+    transition: all 0.15s;
+  }
+  .prog-btn:hover { background: var(--pink-dark); color: #fff; }
+
+  /* ── WEEKLY TRACKER ── */
+  .weekly-wrap {
+    margin: 0 16px;
+    background: var(--white); border: 2px solid var(--border);
+    border-radius: 20px; padding: 16px;
+    box-shadow: 4px 4px 0 rgba(240,168,192,0.25);
+  }
+  .week-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  }
+  .week-nav-btn {
+    background: var(--pink-light); border: 1.5px solid var(--pink-dark);
+    border-radius: 50%; width: 30px; height: 30px;
+    cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+    color: var(--pink-deep); transition: all 0.15s;
+  }
+  .week-nav-btn:hover { background: var(--pink-dark); color: #fff; }
+  .week-label { font-weight: 700; font-size: 13px; color: var(--text); }
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day-col { text-align: center; }
+  .day-name {
+    font-size: 10px; font-weight: 700; color: var(--text-light);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .day-star {
+    width: 100%; aspect-ratio: 1; cursor: pointer;
+    background: var(--pink-light); border: 1.5px solid var(--pink);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: all 0.2s; user-select: none;
+  }
+  .day-star:hover { background: var(--pink); transform: scale(1.1); }
+  .day-star.filled { background: linear-gradient(135deg, var(--yellow), #f8d860); border-color: var(--yellow-dark); }
+  .day-star.today { border-color: var(--pink-dark); border-width: 2.5px; }
+
+  .streak-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 12px;
+    background: var(--yellow); border-radius: 12px; padding: 10px 14px;
+    border: 1.5px solid var(--yellow-dark);
+  }
+  .streak-fire { font-size: 24px; animation: bounce 1.5s ease-in-out infinite; }
+  .streak-text { font-size: 13px; font-weight: 700; color: #7a5010; }
+  .streak-text span { font-size: 11px; font-weight: 400; display: block; color: #9a7030; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: var(--text-light); font-size: 14px;
+  }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(200,100,140,0.25); backdrop-filter: blur(4px);
+    z-index: 100; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 24px; border: 2px solid var(--border);
+    padding: 24px; width: 100%; max-width: 360px;
+    box-shadow: 6px 6px 0 rgba(240,168,192,0.4);
+    animation: popIn 0.25s ease both;
+  }
+  .modal h3 { font-family: 'Pacifico', cursive; color: var(--pink-deep); font-size: 18px; margin-bottom: 16px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btns button {
+    flex: 1; padding: 10px; border-radius: 12px; font-family: 'Quicksand', sans-serif;
+    font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid;
+  }
+  .btn-cancel { background: var(--pink-light); border-color: var(--pink-dark); color: var(--pink-deep); }
+  .btn-save { background: var(--pink-dark); border-color: var(--pink-deep); color: #fff; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--text); color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 200;
+    transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--pink-light); }
+  ::-webkit-scrollbar-thumb { background: var(--pink-dark); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-deco a">🌸</span>
+  <span class="header-deco b">⭐</span>
+  <span class="header-deco c">🍀</span>
+  <span class="header-deco d">🎀</span>
+  <h1>my exam tracker</h1>
+  <p>you've got this, one step at a time ✨</p>
+</header>
+
+<!-- MOTIVATION -->
+<div class="motivation-banner">
+  <div class="motivation-emoji" id="motEmoji">🌟</div>
+  <div class="motivation-text">
+    <span id="motText">loading your daily boost...</span>
+    <span id="motSub"></span>
+  </div>
+  <button class="motivation-refresh" onclick="newMotivation()" title="new quote">↻</button>
+</div>
+
+<!-- STATS -->
+<div class="section-title">🎀 overview</div>
+<div class="stats-row">
+  <div class="stat-card s-total">
+    <div class="num" id="statTotal">0</div>
+    <div class="lbl">total exams</div>
+  </div>
+  <div class="stat-card s-done">
+    <div class="num" id="statDone">0</div>
+    <div class="lbl">passed 🎉</div>
+  </div>
+  <div class="stat-card s-urgent">
+    <div class="num" id="statUrgent">0</div>
+    <div class="lbl">urgent ⚡</div>
+  </div>
+</div>
+
+<!-- WEEKLY TRACKER -->
+<div class="section-title">⭐ study streak</div>
+<div class="weekly-wrap">
+  <div class="week-header">
+    <button class="week-nav-btn" onclick="changeWeek(-1)">‹</button>
+    <span class="week-label" id="weekLabel"></span>
+    <button class="week-nav-btn" onclick="changeWeek(1)">›</button>
+  </div>
+  <div class="week-grid" id="weekGrid"></div>
+  <div class="streak-row">
+    <span class="streak-fire">🔥</span>
+    <div class="streak-text">
+      <span id="streakCount">0 day streak</span>
+      <span id="streakMsg">tap a day to mark it as studied!</span>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EXAM -->
+<div class="section-title">🌸 add exam</div>
+<div class="add-card">
+  <div class="form-row">
+    <div class="field-group">
+      <label>subject name</label>
+      <input type="text" id="inSubject" placeholder="e.g. Physics paper 2">
+    </div>
+    <div class="field-group">
+      <label>exam date</label>
+      <input type="date" id="inDate">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="field-group">
+      <label>status</label>
+      <select id="inStatus">
+        <option value="pending">😓 not started</option>
+        <option value="studying">📖 studying</option>
+        <option value="urgent">🚨 urgent!</option>
+        <option value="done">🎉 passed!</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>priority</label>
+      <select id="inPriority">
+        <option value="high">🔴 high</option>
+        <option value="medium">🟡 medium</option>
+        <option value="low">🟢 low</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-row full">
+    <div class="field-group">
+      <label>notes / topics to cover</label>
+      <textarea id="inNotes" placeholder="e.g. chapters 3–6, past papers, formulas..."></textarea>
+    </div>
+  </div>
+  <button class="add-btn" onclick="addExam()">+ add to my list ✨</button>
+</div>
+
+<!-- FILTER TABS -->
+<div class="section-title">📚 my exams</div>
+<div class="filter-tabs">
+  <div class="tab all active" onclick="setFilter('all', this)">all</div>
+  <div class="tab pending" onclick="setFilter('pending', this)">not started</div>
+  <div class="tab studying" onclick="setFilter('studying', this)">studying</div>
+  <div class="tab urgent" onclick="setFilter('urgent', this)">urgent</div>
+  <div class="tab done" onclick="setFilter('done', this)">passed</div>
+</div>
+
+<!-- EXAM LIST -->
+<div style="margin-top: 12px;">
+  <div class="exam-list" id="examList"></div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>edit exam ✏️</h3>
+    <div class="form-row">
+      <div class="field-group">
+        <label>subject</label>
+        <input type="text" id="editSubject">
+      </div>
+      <div class="field-group">
+        <label>date</label>
+        <input type="date" id="editDate">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <label>status</label>
+        <select id="editStatus">
+          <option value="pending">😓 not started</option>
+          <option value="studying">📖 studying</option>
+          <option value="urgent">🚨 urgent!</option>
+          <option value="done">🎉 passed!</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>priority</label>
+        <select id="editPriority">
+          <option value="high">🔴 high</option>
+          <option value="medium">🟡 medium</option>
+          <option value="low">🟢 low</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <label>notes</label>
+      <textarea id="editNotes" style="margin-top:4px;"></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">cancel</button>
+      <button class="btn-save" onclick="saveEdit()">save ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+let exams = JSON.parse(localStorage.getItem('exams') || '[]');
+let studyDays = JSON.parse(localStorage.getItem('studyDays') || '[]');
+let currentFilter = 'all';
+let editingId = null;
+let weekOffset = 0;
+
+// ── MOTIVATIONS ──
+const motivations = [
+  { emoji:'🌸', text:'You are capable of more than you know.', sub:'Each page you read is a step closer to freedom.' },
+  { emoji:'✨', text:'Progress, not perfection.', sub:'Even 15 minutes of studying counts. Start small!' },
+  { emoji:'🌟', text:'Your past does not define your future.', sub:'Every exam is a fresh chance. You\'ve got this.' },
+  { emoji:'🎀', text:'One exam at a time.', sub:'You don\'t have to do it all today. Pick ONE thing.' },
+  { emoji:'🌈', text:'You\'ve survived 100% of your hard days.', sub:'This one is no different. Keep going, lucky girl.' },
+  { emoji:'💪', text:'ADHD is a superpower in disguise.', sub:'Your brain is creative, intense & unstoppable.' },
+  { emoji:'🍀', text:'Small steps every day add up to big wins.', sub:'Open the book. Just one page. Go.' },
+  { emoji:'🔥', text:'You didn\'t come this far to only come this far.', sub:'The finish line is closer than you think.' },
+  { emoji:'🎯', text:'Focus on what you CAN do, not what you can\'t.', sub:'Pick your easiest subject and smash it first.' },
+  { emoji:'💖', text:'Be kind to yourself today.', sub:'Rest is part of studying. You deserve breaks too.' },
+  { emoji:'⭐', text:'Every expert was once a beginner.', sub:'Confusion is the first step to understanding.' },
+  { emoji:'🦋', text:'This hard season is temporary.', sub:'There is a version of you on the other side of these exams.' },
+];
+
+let motIndex = Math.floor(Math.random() * motivations.length);
+function newMotivation() {
+  motIndex = (motIndex + 1) % motivations.length;
+  const m = motivations[motIndex];
+  document.getElementById('motEmoji').textContent = m.emoji;
+  document.getElementById('motText').textContent = m.text;
+  document.getElementById('motSub').textContent = m.sub;
+}
+newMotivation();
+
+// ── UTILS ──
+function save() {
+  localStorage.setItem('exams', JSON.stringify(exams));
+  localStorage.setItem('studyDays', JSON.stringify(studyDays));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function daysUntil(dateStr) {
+  if (!dateStr) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(dateStr + 'T00:00:00');
+  return Math.ceil((d - today) / 86400000);
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// ── ADD EXAM ──
+function addExam() {
+  const subject = document.getElementById('inSubject').value.trim();
+  if (!subject) { showToast('please enter a subject name 🌸'); return; }
+  exams.unshift({
+    id: Date.now(),
+    subject,
+    date: document.getElementById('inDate').value,
+    status: document.getElementById('inStatus').value,
+    priority: document.getElementById('inPriority').value,
+    notes: document.getElementById('inNotes').value.trim(),
+    progress: 0
+  });
+  save();
+  document.getElementById('inSubject').value = '';
+  document.getElementById('inDate').value = '';
+  document.getElementById('inNotes').value = '';
+  render();
+  showToast('exam added! you\'ve got this ✨');
+}
+
+// ── DELETE ──
+function deleteExam(id) {
+  exams = exams.filter(e => e.id !== id);
+  save(); render();
+  showToast('exam removed 🗑️');
+}
+
+// ── TOGGLE DONE ──
+function toggleDone(id) {
+  const e = exams.find(x => x.id === id);
+  if (!e) return;
+  if (e.status === 'done') {
+    e.status = 'pending'; e.progress = 0;
+    showToast('back to the grind 📖');
+  } else {
+    e.status = 'done'; e.progress = 100;
+    showToast('amazing!! you passed!! 🎉🌟');
+  }
+  save(); render();
+}
+
+// ── PROGRESS ──
+function changeProgress(id, delta) {
+  const e = exams.find(x => x.id === id);
+  if (!e) return;
+  e.progress = Math.max(0, Math.min(100, (e.progress || 0) + delta));
+  if (e.progress === 100) { e.status = 'done'; showToast('100%! amazing!! 🎉'); }
+  else if (e.progress > 0 && e.status === 'pending') e.status = 'studying';
+  save(); render();
+}
+
+// ── FILTER ──
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+// ── EDIT MODAL ──
+function openEdit(id) {
+  const e = exams.find(x => x.id === id);
+  if (!e) return;
+  editingId = id;
+  document.getElementById('editSubject').value = e.subject;
+  document.getElementById('editDate').value = e.date || '';
+  document.getElementById('editStatus').value = e.status;
+  document.getElementById('editPriority').value = e.priority;
+  document.getElementById('editNotes').value = e.notes || '';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeModal() { document.getElementById('editModal').classList.remove('open'); editingId = null; }
+function saveEdit() {
+  const e = exams.find(x => x.id === editingId);
+  if (!e) return;
+  e.subject = document.getElementById('editSubject').value.trim() || e.subject;
+  e.date = document.getElementById('editDate').value;
+  e.status = document.getElementById('editStatus').value;
+  e.priority = document.getElementById('editPriority').value;
+  e.notes = document.getElementById('editNotes').value.trim();
+  save(); render(); closeModal();
+  showToast('saved! ✨');
+}
+
+// ── STATS ──
+function updateStats() {
+  document.getElementById('statTotal').textContent = exams.length;
+  document.getElementById('statDone').textContent = exams.filter(e => e.status === 'done').length;
+  document.getElementById('statUrgent').textContent = exams.filter(e => {
+    const d = daysUntil(e.date);
+    return e.status !== 'done' && (e.status === 'urgent' || (d !== null && d <= 7));
+  }).length;
+}
+
+// ── WEEKLY TRACKER ──
+function getWeekDates(offset) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const day = today.getDay();
+  const mon = new Date(today); mon.setDate(today.getDate() - (day === 0 ? 6 : day - 1) + offset * 7);
+  return Array.from({length: 7}, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+}
+
+function renderWeek() {
+  const days = getWeekDates(weekOffset);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const names = ['M','T','W','T','F','S','S'];
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  days.forEach((d, i) => {
+    const key = d.toISOString().split('T')[0];
+    const filled = studyDays.includes(key);
+    const isToday = d.getTime() === today.getTime();
+    grid.innerHTML += `
+      <div class="day-col">
+        <div class="day-name">${names[i]}</div>
+        <div class="day-star${filled?' filled':''}${isToday?' today':''}" onclick="toggleStudyDay('${key}')">${filled?'⭐':'·'}</div>
+      </div>`;
+  });
+
+  const start = days[0], end = days[6];
+  const fmt = d => d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  document.getElementById('weekLabel').textContent = `${fmt(start)} – ${fmt(end)}`;
+  updateStreak();
+}
+
+function changeWeek(dir) { weekOffset += dir; renderWeek(); }
+
+function toggleStudyDay(key) {
+  const idx = studyDays.indexOf(key);
+  if (idx >= 0) studyDays.splice(idx, 1);
+  else { studyDays.push(key); showToast('study day logged! 🔥'); }
+  save(); renderWeek();
+}
+
+function updateStreak() {
+  let streak = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(today); d.setDate(today.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    if (studyDays.includes(key)) streak++;
+    else break;
+  }
+  document.getElementById('streakCount').textContent = `${streak} day streak`;
+  const msgs = ['tap a day to mark it as studied!','every day counts, keep it up!','you\'re on a roll! 🌸','unstoppable!! keep going! 🔥','legendary dedication!! 👑'];
+  document.getElementById('streakMsg').textContent = streak === 0 ? msgs[0] : streak < 3 ? msgs[1] : streak < 7 ? msgs[2] : streak < 14 ? msgs[3] : msgs[4];
+}
+
+// ── RENDER EXAMS ──
+function render() {
+  updateStats();
+  let list = [...exams];
+
+  if (currentFilter !== 'all') {
+    if (currentFilter === 'urgent') {
+      list = list.filter(e => e.status === 'urgent' || (e.status !== 'done' && daysUntil(e.date) !== null && daysUntil(e.date) <= 7));
+    } else {
+      list = list.filter(e => e.status === currentFilter);
+    }
+  }
+
+  list.sort((a, b) => {
+    if (a.status === 'done' && b.status !== 'done') return 1;
+    if (a.status !== 'done' && b.status === 'done') return -1;
+    const da = daysUntil(a.date), db = daysUntil(b.date);
+    if (da === null && db !== null) return 1;
+    if (da !== null && db === null) return -1;
+    if (da !== null && db !== null) return da - db;
+    return 0;
+  });
+
+  const container = document.getElementById('examList');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">${currentFilter==='done'?'🎉':'🌸'}</div>${currentFilter==='done'?'No passed exams yet — you\'ll get there!':'No exams here! Add one above.'}</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(e => {
+    const d = daysUntil(e.date);
+    const isUrgent = e.status !== 'done' && (e.status === 'urgent' || (d !== null && d <= 7));
+    const isDone = e.status === 'done';
+    const prog = e.progress || 0;
+    let dateLabel = '';
+    if (e.date) {
+      if (isDone) dateLabel = `✅ ${formatDate(e.date)}`;
+      else if (d === 0) dateLabel = '⚡ TODAY!';
+      else if (d < 0) dateLabel = `⚠️ ${Math.abs(d)}d overdue`;
+      else if (d <= 7) dateLabel = `🚨 in ${d} day${d===1?'':'s'}`;
+      else dateLabel = `📅 ${formatDate(e.date)} (${d}d)`;
+    }
+    return `
+    <div class="exam-card${isDone?' done-card':''}${isUrgent&&!isDone?' urgent-card':''}">
+      <div class="card-top">
+        <div class="card-checkbox${isDone?' checked':''}" onclick="toggleDone(${e.id})">${isDone?'✓':''}</div>
+        <div class="card-info">
+          <div class="card-subject">${e.subject}</div>
+          <div class="card-meta">
+            <span class="badge status-${e.status}">${{pending:'not started',studying:'studying',done:'passed!',urgent:'urgent!'}[e.status]}</span>
+            <span class="badge priority-${e.priority}">${e.priority}</span>
+            ${e.date ? `<span class="card-date${d !== null && d <= 7 && !isDone?' soon':''}">${dateLabel}</span>` : ''}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn edit" onclick="openEdit(${e.id})" title="edit">✏️</button>
+          <button class="icon-btn delete" onclick="deleteExam(${e.id})" title="delete">✕</button>
+        </div>
+      </div>
+      ${e.notes ? `<div class="card-notes">📝 ${e.notes}</div>` : ''}
+      ${!isDone ? `
+      <div class="card-progress-wrap">
+        <div class="progress-label"><span>study progress</span><span>${prog}%</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${prog}%"></div></div>
+        <div class="progress-btns">
+          <button class="prog-btn" onclick="changeProgress(${e.id},-10)">-10%</button>
+          <button class="prog-btn" onclick="changeProgress(${e.id},10)">+10%</button>
+          <button class="prog-btn" onclick="changeProgress(${e.id},25)">+25%</button>
+          <button class="prog-btn" onclick="changeProgress(${e.id}, ${100-prog})">done!</button>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// close modal on overlay click
+document.getElementById('editModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── INIT ──
+render();
+renderWeek();
+
+// rotate motivation every 30s
+setInterval(newMotivation, 30000);
+</script>
+</body>
+</html>
